@@ -1,6 +1,7 @@
 name: Optimize referenced site images
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:

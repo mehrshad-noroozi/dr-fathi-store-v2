@@ -1,0 +1,98 @@
+name: Apply prepared WebP images
+
+on:
+  push:
+    paths:
+      - ".github/workflows/apply-prepared-images.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Extract and apply the prepared images
+        shell: bash
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          images = Path("images")
+          archive = images / "images.zip"
+          if not archive.is_file():
+              raise SystemExit("images/images.zip is missing")
+
+          with ZipFile(archive) as z:
+              for member in z.infolist():
+                  if member.is_dir() or not member.filename.lower().endswith(".webp"):
+                      continue
+                  name = Path(member.filename).name
+                  (images / name).write_bytes(z.read(member))
+
+          page = Path("index.html")
+          html = page.read_text(encoding="utf-8")
+          replacements = {
+              "images/site-image-01.jpg": "images/site-image-01.webp",
+              "images/site-image-02.jpg": "images/site-image-02.webp",
+              "images/site-image-03.jpg": "images/site-image-03.webp",
+              "images/site-image-04.jpg": "images/site-image-04.webp",
+              "images/site-image-05.jpg": "images/site-image-05.webp",
+              "images/hero-slide-2.jpg.png": "images/file_00000000f1588210a21f051886b5aa40.webp",
+              "images/hero-slide-3.jpg.png": "images/file_00000000df2081f49ab70a511d77a7d6.webp",
+              "images/hero-slide-4.jpg.png": "images/تبلیغ_لوکس_محصولات_گیاهی_اکسورا-optimized(1).webp",
+              "images/Dr. Fathyy product bundle Instagram showcase.png": "images/Dr. Fathyy product bundle Instagram showcase (1).webp",
+              "images/file_0000000063288207a829b6d8871ac244.png": "images/file_0000000063288207a829b6d8871ac244.webp",
+              "images/file_00000000c54c8207a64b99b624ab001f.png": "images/file_00000000c54c8207a64b99b624ab001f.webp",
+              "images/EXOURA product bundle hero.png": "images/تبلیغ_لوکس_محصولات_گیاهی_اکسورا-optimized(1).webp",
+              "images/file_000000002cf88211aa2be160562e04cd.png": "images/file_000000002cf88211aa2be160562e04cd.webp",
+              "images/site-image-11.jpg": "images/site-image-11.webp",
+              "images/site-image-12.jpg": "images/site-image-12.webp",
+              "images/site-image-13.jpg": "images/site-image-01.webp",
+          }
+          for old, new in replacements.items():
+              if old not in html:
+                  raise SystemExit(f"Expected reference not found: {old}")
+              html = html.replace(old, new)
+
+          old_slide = '<div class="slide" data-fx="4"><img class="fg" src="images/file_00000000c54c8207a64b99b624ab001f.webp" alt="تصویر روغن گیاهی پکیج دائمی اکسورا"></div>'
+          new_slide = old_slide + '\n          <div class="slide" data-fx="5"><img class="fg" src="images/site-image-07.webp" alt="تصویر محصول گیاهی اکسورا"></div>'
+          if old_slide not in html:
+              raise SystemExit("Permanent package slider anchor not found")
+          html = html.replace(old_slide, new_slide, 1)
+
+          old_dots = '<div class="sl-dots"><span class="active"><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>'
+          if old_dots not in html:
+              raise SystemExit("Permanent package dots not found")
+          html = html.replace(old_dots, old_dots.replace('</div>', '<span><i></i></span></div>'), 1)
+
+          old_inter = '<div class="slide" data-fx="3"><img class="fg" src="images/file_00000000b2208211bb1abbb9ba37bd03.png" alt="محصول سوم پکیج مقطعی اکسورا"></div>'
+          new_inter = old_inter + '\n          <div class="slide" data-fx="4"><img class="fg" src="images/site-image-10.webp" alt="تصویر محصولات اکسورا"></div>'
+          if old_inter not in html:
+              raise SystemExit("Intermittent package slider anchor not found")
+          html = html.replace(old_inter, new_inter, 1)
+
+          old_inter_dots = '<div class="sl-dots"><span class="active"><i></i></span><span><i></i></span><span><i></i></span></div>'
+          if old_inter_dots not in html:
+              raise SystemExit("Intermittent package dots not found")
+          html = html.replace(old_inter_dots, old_inter_dots.replace('</div>', '<span><i></i></span></div>'), 1)
+
+          page.write_text(html, encoding="utf-8")
+          PY
+
+      - name: Commit updated assets and references
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html images/*.webp
+          git commit -m "Replace site images with prepared WebP assets"
+          git push origin HEAD:main

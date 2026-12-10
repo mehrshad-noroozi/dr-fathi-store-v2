@@ -1,0 +1,76 @@
+name: Extract and replace hero slide images
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'images/hero-slide-3.zip'
+      - 'images/hero-slide-4.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Extract, convert and update references
+        run: |
+          python -m pip install Pillow
+          python <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          from PIL import Image
+          import io
+
+          images = Path("images")
+          pairs = [
+              ("hero-slide-3.zip", "hero-slide-3.webp", "hero-slide-3.jpg.png"),
+              ("hero-slide-4.zip", "hero-slide-4.webp", "hero-slide-4.jpg.png"),
+          ]
+          for archive, output, old_name in pairs:
+              archive_path = images / archive
+              if not archive_path.is_file():
+                  raise SystemExit(f"Missing archive: {archive_path}")
+              with ZipFile(archive_path) as z:
+                  candidates = [
+                      n for n in z.namelist()
+                      if not n.endswith("/") and Path(n).suffix.lower() in
+                      {".png", ".jpg", ".jpeg", ".webp"}
+                  ]
+                  if len(candidates) != 1:
+                      raise SystemExit(
+                          f"{archive}: expected exactly one image, found {candidates}"
+                      )
+                  raw = z.read(candidates[0])
+              im = Image.open(io.BytesIO(raw))
+              if im.mode not in ("RGB", "RGBA"):
+                  im = im.convert("RGBA" if "transparency" in im.info else "RGB")
+              im.save(images / output, "WEBP", quality=88, method=6)
+              print(f"Extracted {archive}:{candidates[0]} -> images/{output}")
+
+          html_path = Path("index.html")
+          html = html_path.read_text(encoding="utf-8")
+          for _, webp, old_png in pairs:
+              old = "images/" + old_png
+              new = "images/" + webp
+              if old not in html:
+                  raise SystemExit(f"Expected reference not found: {old}")
+              html = html.replace(old, new)
+          html_path.write_text(html, encoding="utf-8")
+          PY
+      - name: Commit only the two converted slides and HTML references
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm .github/workflows/extract-hero-webp.yml
+          git add images/hero-slide-3.webp images/hero-slide-4.webp index.html .github/workflows/extract-hero-webp.yml
+          git commit -m "Replace two hero slides with WebP images"
+          git push origin main

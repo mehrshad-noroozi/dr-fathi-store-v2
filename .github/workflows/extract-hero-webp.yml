@@ -6,6 +6,7 @@ on:
     paths:
       - 'images/hero-slide-3.zip'
       - 'images/hero-slide-4.zip'
+      - '.github/workflows/extract-hero-webp.yml'
 
 permissions:
   contents: write

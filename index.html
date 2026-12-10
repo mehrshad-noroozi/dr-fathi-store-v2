@@ -278,7 +278,7 @@ footer b{color:var(--gold2)}
 .product-img{padding:0}
 .product-img .slider{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#13342b}
 .product-img .slider .slide img{max-height:none;max-width:none}
-.slider.prod .slide img.bg{object-fit:cover;filter:blur(22px) brightness(.88);transform:scale(1.3);animation:none!important}
+.slider.prod .slide{background:#13342b}
 .slider.prod .slide img.fg{object-fit:contain;z-index:1}
 .slider.prod .slide.on img.fg,.slider.prod .slide.prev img.fg{animation:kb2 4.4s ease-out both}
 @keyframes kb2{from{transform:scale(1.07)}to{transform:scale(1)}}
@@ -680,7 +680,6 @@ lb.addEventListener("click",()=>lb.classList.remove("open"));
   function init(box){
     const slides=[...box.querySelectorAll(".slide")], dots=[...box.querySelectorAll(".sl-dots span")], shine=box.querySelector(".sl-shine");
     if(!slides.length) return;
-    if(box.classList.contains("prod")) slides.forEach(s=>{const f=s.querySelector("img.fg"),b=document.createElement("img");b.className="bg";b.alt="";b.src=f.src;s.insertBefore(b,f)});
     let i=0;
     function go(n){
       const old=slides[i]; old.classList.remove("on"); old.classList.add("prev");

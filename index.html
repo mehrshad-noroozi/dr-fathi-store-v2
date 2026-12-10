@@ -30,7 +30,7 @@
     "https://drfathyy.ir/images/site-image-03.webp",
     "https://drfathyy.ir/images/site-image-04.webp",
     "https://drfathyy.ir/images/site-image-05.webp",
-    "https://drfathyy.ir/images/hero-slide-2.jpg.png",
+    "https://drfathyy.ir/images/hero-slide-2.jpg.webp",
     "https://drfathyy.ir/images/hero-slide-3.webp",
     "https://drfathyy.ir/images/hero-slide-4.webp"
   ],
@@ -349,7 +349,7 @@ footer b{color:var(--gold2)}
 
 <header>
   <div class="container nav">
-    <a href="#top" class="brand"><img src="images/site-image-01.webp" alt="لوگوی دکتر فتحی"><span>سلامتکده‌ی آقایان دکتر فتحی</span></a>
+    <a href="#top" class="brand"><img src="images/site-image-01.webp" alt="لوگوی دکتر فتحی" loading="lazy" decoding="async"><span>سلامتکده‌ی آقایان دکتر فتحی</span></a>
     <ul>
       <li><a href="#doctor">دکتر فتحی</a></li>
       <li><a href="#products">محصولات</a></li>
@@ -363,10 +363,10 @@ footer b{color:var(--gold2)}
 <!-- HERO IMAGE: original image area converted to four-slide carousel -->
 <section class="hero-img" id="top" aria-label="تصاویر معرفی دکتر اویس فتحی">
   <div class="hero-img-wrap hero-carousel" id="heroShowcase">
-    <div class="hero-carousel-slide active"><img src="images/site-image-02.webp" alt="دکتر اویس فتحی، تصویر اصلی هدر سلامتکده آقایان" fetchpriority="high"></div>
-    <div class="hero-carousel-slide"><img src="images/hero-slide-2.jpg.png" alt="دکتر اویس فتحی؛ معرفی فعالیت‌ها در حوزه سلامت جنسی آقایان، تصویر دوم" loading="lazy"></div>
-    <div class="hero-carousel-slide"><img src="images/hero-slide-3.webp" alt="دکتر اویس فتحی؛ معرفی سلامتکده آقایان، تصویر سوم" loading="lazy"></div>
-    <div class="hero-carousel-slide"><img src="images/hero-slide-4.webp" alt="دکتر اویس فتحی؛ معرفی محصولات و راهکارهای سلامت آقایان، تصویر چهارم" loading="lazy"></div>
+    <div class="hero-carousel-slide active"><img src="images/site-image-02.webp" alt="دکتر اویس فتحی، تصویر اصلی هدر سلامتکده آقایان" fetchpriority="high" loading="lazy" decoding="async"></div>
+    <div class="hero-carousel-slide"><img src="images/hero-slide-2.jpg.webp" alt="دکتر اویس فتحی؛ معرفی فعالیت‌ها در حوزه سلامت جنسی آقایان، تصویر دوم" loading="eager" decoding="async"></div>
+    <div class="hero-carousel-slide"><img src="images/hero-slide-3.webp" alt="دکتر اویس فتحی؛ معرفی سلامتکده آقایان، تصویر سوم" loading="lazy" decoding="async"></div>
+    <div class="hero-carousel-slide"><img src="images/hero-slide-4.webp" alt="دکتر اویس فتحی؛ معرفی محصولات و راهکارهای سلامت آقایان، تصویر چهارم" loading="lazy" decoding="async"></div>
     <div class="hero-carousel-dots" aria-label="انتخاب تصویر">
       <button type="button" class="active" aria-label="تصویر اول" aria-current="true"></button>
       <button type="button" aria-label="تصویر دوم"></button>
@@ -411,9 +411,9 @@ footer b{color:var(--gold2)}
 <section id="doctor">
   <div class="container doctor-grid reveal">
     <div class="photo-frame slider" id="docSlider" aria-label="تصاویر دکتر اویس فتحی">
-      <div class="slide on" data-fx="1"><img src="images/site-image-03.webp" alt="دکتر اویس فتحی در مطب" style="object-position:50% 8%"></div>
-      <div class="slide" data-fx="2"><img src="images/site-image-04.webp" alt="دکتر اویس فتحی" style="object-position:52% 12%"></div>
-      <div class="slide" data-fx="3"><img src="images/site-image-05.webp" alt="دکتر اویس فتحی" style="object-position:48% 12%"></div>
+      <div class="slide on" data-fx="1"><img src="images/site-image-03.webp" alt="دکتر اویس فتحی در مطب" style="object-position:50% 8%" loading="lazy" decoding="async"></div>
+      <div class="slide" data-fx="2"><img src="images/site-image-04.webp" alt="دکتر اویس فتحی" style="object-position:52% 12%" loading="lazy" decoding="async"></div>
+      <div class="slide" data-fx="3"><img src="images/site-image-05.webp" alt="دکتر اویس فتحی" style="object-position:48% 12%" loading="lazy" decoding="async"></div>
       <div class="sl-shine"></div>
       <div class="sl-dots"><span class="active"><i></i></span><span><i></i></span><span><i></i></span></div>
     </div>
@@ -468,10 +468,10 @@ footer b{color:var(--gold2)}
   <div class="container cert reveal">
     <span class="eyebrow">مدرک و گواهینامه</span>
     <h3 style="font-size:22px">گواهینامه‌ی دکتری مهارتی طب سنتی</h3>
-    <button class="cert-frame" type="button" id="certBtn" style="font:inherit"><img src="images/site-image-06.jpg" alt="گواهینامه‌ی دکتر اویس فتحی از موسسه‌ی حکیم فارابی"></button>
+    <button class="cert-frame" type="button" id="certBtn" style="font:inherit"><img src="images/site-image-06.webp" alt="گواهینامه‌ی دکتر اویس فتحی از موسسه‌ی حکیم فارابی" loading="lazy" decoding="async"></button>
     <small>برای بزرگ‌نمایی روی تصویر بزنید. کد ملی برای حفظ حریم خصوصی محو شده است.</small>
   </div>
-  <div class="lb" id="lb"><img id="lbImg" alt=""></div>
+  <div class="lb" id="lb"><img id="lbImg" alt="" loading="lazy" decoding="async"></div>
 </section>
 
 <!-- PRODUCTS -->
@@ -498,11 +498,11 @@ footer b{color:var(--gold2)}
     <div class="product reveal">
       <div class="product-img">
         <div class="slider prod" id="prodSlider">
-          <div class="slide on" data-fx="1"><img class="fg" src="images/Dr. Fathyy product bundle Instagram showcase (1).webp" alt="نمای کامل سه محصول پکیج دائمی اکسورا"></div>
-          <div class="slide" data-fx="2"><img class="fg" src="images/file_0000000063288207a829b6d8871ac244.webp" alt="تصویر کپسول پکیج دائمی اکسورا"></div>
-          <div class="slide" data-fx="3"><img class="fg" src="images/file_000000009fb882118e1851a1c811848a.png" alt="تصویر شربت پکیج دائمی اکسورا"></div>
-          <div class="slide" data-fx="4"><img class="fg" src="images/file_00000000c54c8207a64b99b624ab001f.webp" alt="تصویر روغن گیاهی پکیج دائمی اکسورا"></div>
-          <div class="slide" data-fx="5"><img class="fg" src="images/site-image-07.webp" alt="تصویر محصول گیاهی اکسورا"></div>
+          <div class="slide on" data-fx="1"><img class="fg" src="images/Dr. Fathyy product bundle Instagram showcase (1).webp" alt="نمای کامل سه محصول پکیج دائمی اکسورا" loading="lazy" decoding="async"></div>
+          <div class="slide" data-fx="2"><img class="fg" src="images/file_0000000063288207a829b6d8871ac244.webp" alt="تصویر کپسول پکیج دائمی اکسورا" loading="lazy" decoding="async"></div>
+          <div class="slide" data-fx="3"><img class="fg" src="images/file_000000009fb882118e1851a1c811848a.webp" alt="تصویر شربت پکیج دائمی اکسورا" loading="lazy" decoding="async"></div>
+          <div class="slide" data-fx="4"><img class="fg" src="images/file_00000000c54c8207a64b99b624ab001f.webp" alt="تصویر روغن گیاهی پکیج دائمی اکسورا" loading="lazy" decoding="async"></div>
+          <div class="slide" data-fx="5"><img class="fg" src="images/site-image-07.webp" alt="تصویر محصول گیاهی اکسورا" loading="lazy" decoding="async"></div>
           <div class="sl-shine"></div>
           <div class="sl-dots"><span class="active"><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
         </div>
@@ -524,10 +524,10 @@ footer b{color:var(--gold2)}
     <div class="product reveal">
       <div class="product-img">
         <div class="slider prod" id="intermittentProdSlider">
-          <div class="slide on" data-fx="1"><img class="fg" src="images/تبلیغ_لوکس_محصولات_گیاهی_اکسورا-optimized(1).webp" alt="نمای کامل محصولات پکیج مقطعی اکسورا"></div>
-          <div class="slide" data-fx="2"><img class="fg" src="images/file_000000002cf88211aa2be160562e04cd.webp" alt="محصول دوم پکیج مقطعی اکسورا"></div>
-          <div class="slide" data-fx="3"><img class="fg" src="images/file_00000000b2208211bb1abbb9ba37bd03.png" alt="محصول سوم پکیج مقطعی اکسورا"></div>
-          <div class="slide" data-fx="4"><img class="fg" src="images/site-image-10.webp" alt="تصویر محصولات اکسورا"></div>
+          <div class="slide on" data-fx="1"><img class="fg" src="images/تبلیغ_لوکس_محصولات_گیاهی_اکسورا-optimized(1).webp" alt="نمای کامل محصولات پکیج مقطعی اکسورا" loading="lazy" decoding="async"></div>
+          <div class="slide" data-fx="2"><img class="fg" src="images/file_000000002cf88211aa2be160562e04cd.webp" alt="محصول دوم پکیج مقطعی اکسورا" loading="lazy" decoding="async"></div>
+          <div class="slide" data-fx="3"><img class="fg" src="images/file_00000000b2208211bb1abbb9ba37bd03.webp" alt="محصول سوم پکیج مقطعی اکسورا" loading="lazy" decoding="async"></div>
+          <div class="slide" data-fx="4"><img class="fg" src="images/site-image-10.webp" alt="تصویر محصولات اکسورا" loading="lazy" decoding="async"></div>
           <div class="sl-shine"></div>
           <div class="sl-dots"><span class="active"><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
         </div>
@@ -565,7 +565,7 @@ footer b{color:var(--gold2)}
 
 <!-- BAND -->
 <section class="band">
-  <img src="images/site-image-11.webp" alt="دکتر اویس فتحی در مطب">
+  <img src="images/site-image-11.webp" alt="دکتر اویس فتحی در مطب" loading="lazy" decoding="async">
   <div class="container">
     <span class="eyebrow">گفتگوی خصوصی</span>
     <h2>مشکل خود را بدون خجالت با دکتر در میان بگذارید</h2>
@@ -598,7 +598,7 @@ footer b{color:var(--gold2)}
 <section style="padding-top:0">
   <div class="container">
     <div class="order order-split reveal">
-      <div class="order-img"><img src="images/site-image-12.webp" alt="مشاوره‌ی خصوصی با دکتر فتحی"></div>
+      <div class="order-img"><img src="images/site-image-12.webp" alt="مشاوره‌ی خصوصی با دکتر فتحی" loading="lazy" decoding="async"></div>
       <div class="order-txt">
         <h2>قدم اول: یک گفتگوی خصوصی</h2>
         <p>مشکل خود را بدون خجالت و کاملاً محرمانه با دکتر در میان بگذارید. مشاوره رایگان است.</p>
@@ -642,7 +642,7 @@ footer b{color:var(--gold2)}
 
 <footer>
   <div class="container">
-    <img class="foot-logo" src="images/site-image-01.webp" alt="لوگوی دکتر فتحی">
+    <img class="foot-logo" src="images/site-image-01.webp" alt="لوگوی دکتر فتحی" loading="lazy" decoding="async">
     <p><b>مجموعه درمانی و سلامتکده‌ی آقایان دکتر فتحی</b></p>
     <p>تمام حقوق این وب‌سایت محفوظ است. اطلاعات این سایت جایگزین مراجعه به پزشک نیست.</p>
   </div>

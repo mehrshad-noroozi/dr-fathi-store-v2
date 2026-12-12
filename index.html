@@ -691,7 +691,7 @@ lb.addEventListener("click",()=>lb.classList.remove("open"));
       shine.classList.remove("go"); void shine.offsetWidth; shine.classList.add("go");
       setTimeout(()=>old.classList.remove("prev"),1000);
     }
-    setInterval(()=>go((i+1)%slides.length),4000);
+    /* auto-rotation disabled: static image mode */
   }
   document.querySelectorAll(".slider").forEach(init);
 })();
@@ -705,7 +705,7 @@ lb.addEventListener("click",()=>lb.classList.remove("open"));
   if(firstImage){if(firstImage.complete)setFrameRatio();else firstImage.addEventListener("load",setFrameRatio,{once:true})}
   let current=0,timer;
   function show(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle("active",i===current));dots.forEach((d,i)=>{d.classList.toggle("active",i===current);if(i===current)d.setAttribute("aria-current","true");else d.removeAttribute("aria-current")})}
-  function restart(){clearInterval(timer);timer=setInterval(()=>show(current+1),4000)}
+  function restart(){clearInterval(timer);timer=null /* static image mode */}
   dots.forEach((d,i)=>d.addEventListener("click",()=>{show(i);restart()}));
   if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)restart();
  }
@@ -721,3 +721,12 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
+
+<style id="static-image-mode">
+/* Static-image test: keep the first image in every former carousel. */
+.slider .slide:not(:first-child), .hero-carousel-slide:not(:first-child){display:none!important}
+.slider .slide:first-child, .hero-carousel-slide:first-child{display:block!important;visibility:visible!important;opacity:1!important}
+.sl-dots,.hero-carousel-dots,.sl-shine{display:none!important}
+.slider .slide:first-child img{animation:none!important;transform:none!important}
+.hero-carousel-slide:first-child{position:absolute!important;inset:0!important}
+</style>

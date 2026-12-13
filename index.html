@@ -423,7 +423,7 @@ footer b{color:var(--gold2)}
 <section id="doctor">
   <div class="container doctor-grid reveal">
     <div class="photo-frame slider" id="docSlider" aria-label="تصاویر دکتر اویس فتحی">
-      <div class="slide on" data-fx="1"><img src="images/site-image-03.webp" alt="دکتر اویس فتحی در مطب" style="object-position:50% 8%" loading="eager" fetchpriority="high" decoding="async"></div>
+      <div class="slide on" data-fx="1"><img src="images/site-image-03.webp" alt="دکتر اویس فتحی در مطب" style="object-position:50% 8%" loading="lazy" decoding="async"></div>
       <div class="slide" data-fx="2"><img src="images/site-image-04.webp" alt="دکتر اویس فتحی" style="object-position:52% 12%" loading="lazy" decoding="async"></div>
       <div class="slide" data-fx="3"><img src="images/site-image-05.webp" alt="دکتر اویس فتحی" style="object-position:48% 12%" loading="lazy" decoding="async"></div>
       <div class="sl-shine"></div>
@@ -510,7 +510,7 @@ footer b{color:var(--gold2)}
     <div class="product reveal">
       <div class="product-img">
         <div class="slider prod" id="prodSlider">
-          <div class="slide on" data-fx="1"><img class="fg" src="images/Dr. Fathyy product bundle Instagram showcase (1).webp" alt="نمای کامل سه محصول پکیج دائمی اکسورا" loading="eager" fetchpriority="high" decoding="async"></div>
+          <div class="slide on" data-fx="1"><img class="fg" src="images/Dr. Fathyy product bundle Instagram showcase (1).webp" alt="نمای کامل سه محصول پکیج دائمی اکسورا" loading="lazy" decoding="async"></div>
           <div class="slide" data-fx="2"><img class="fg" src="images/file_0000000063288207a829b6d8871ac244.webp" alt="تصویر کپسول پکیج دائمی اکسورا" loading="lazy" decoding="async"></div>
           <div class="slide" data-fx="3"><img class="fg" src="images/file_000000009fb882118e1851a1c811848a.webp" alt="تصویر شربت پکیج دائمی اکسورا" loading="lazy" decoding="async"></div>
           <div class="slide" data-fx="4"><img class="fg" src="images/file_00000000c54c8207a64b99b624ab001f.webp" alt="تصویر روغن گیاهی پکیج دائمی اکسورا" loading="lazy" decoding="async"></div>
@@ -684,8 +684,15 @@ document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",a
 }));
 
 const lb=document.getElementById("lb");
-document.getElementById("certBtn").addEventListener("click",()=>{document.getElementById("lbImg").src=document.querySelector("#certBtn img").src;lb.classList.add("open")});
-lb.addEventListener("click",()=>lb.classList.remove("open"));
+const certBtn=document.getElementById("certBtn");
+const lbImg=document.getElementById("lbImg");
+if(certBtn && lb && lbImg){
+  certBtn.addEventListener("click",()=>{
+    const certImage=certBtn.querySelector("img");
+    if(certImage){lbImg.src=certImage.currentSrc || certImage.src;lb.classList.add("open")}
+  });
+  lb.addEventListener("click",()=>lb.classList.remove("open"));
+}
 
 /* اسلایدرها (عکس دکتر و محصولات): تغییر هر ۴ ثانیه */
 (function(){
@@ -727,9 +734,21 @@ lb.addEventListener("click",()=>lb.classList.remove("open"));
   let i=0;function type(){typeEl.textContent=phrase.slice(0,i++);if(i<=phrase.length)setTimeout(type,85);else setTimeout(()=>{i=0;type()},2000)}type();
  }
 })();
-/* نمایش نرم بخش‌ها هنگام اسکرول */
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
-document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+/* نمایش تدریجی بخش‌ها با پشتیبانی از مرورگرهای قدیمی */
+const revealItems=document.querySelectorAll(".reveal");
+if("IntersectionObserver" in window){
+  const revealObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("in");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },{threshold:.08,rootMargin:"0px 0px 80px 0px"});
+  revealItems.forEach(el=>revealObserver.observe(el));
+}else{
+  revealItems.forEach(el=>el.classList.add("in"));
+}
 </script>
 </body>
 </html>
